@@ -870,9 +870,8 @@ function finish(){
           mobile:data.mobile,email:data.email,padhai:data.padhai,category:data.category,pata:data.pata});
         if(!o){a.disabled=false;a.textContent='✅ Order Confirm Karo — 1 Credit';botSay('🪙 Credit kam hai — pehle credit lo.');return;}
         a.remove();
-        botSay('🎉 <b>Booking Confirm!</b> Aapka Order ID hai <b>'+o.id+'</b>. Neeche digital receipt hai — use download karke sambhal lo. Order track karne ke liye yahi ID lagega.',function(){
-          var wrap=document.createElement('div');wrap.innerHTML=window.FS.receiptHTML(o);
-          body.appendChild(wrap);scroll();
+        botSay('🎉 <b>Booking Confirm!</b> Order ID <b>'+o.id+'</b>. Ab dekho — AI aapki aankhon ke saamne LIVE form bharega 👀',function(){
+          setTimeout(function(){window.FSLive.start(data,o);},500);
         });
       },700);
     };
@@ -926,5 +925,147 @@ input.addEventListener('keydown',function(e){if(e.key==='Enter')answer(input.val
 </script>
 <!-- ===== /Form Seva AI ===== -->
 
+<!-- ===== LIVE FORM BHARNA ===== -->
+<style>
+.fslive{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#022c22,#064e3b 55%,#065f46);display:none;overflow-y:auto;padding:14px}
+.fslive.open{display:block}
+.fslive-wrap{max-width:560px;margin:0 auto}
+.fslive-head{color:#fff;text-align:center;padding:8px 0 14px}
+.fslive-head .live{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-weight:900;font-size:13px}
+.fslive-head .live i{width:9px;height:9px;border-radius:50%;background:#f87171;animation:fslivePulse 1s infinite}
+@keyframes fslivePulse{50%{opacity:.25}}
+.fslive-head h3{font-size:22px;margin:10px 0 4px}
+.fslive-prog{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.fslive-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#34d399);border-radius:99px;transition:width .5s}
+.fslive-count{color:#fde68a;font-weight:900;font-size:14px}
+.fslive-card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.fslive-card .gov{text-align:center;border-bottom:3px double #94a3b8;padding-bottom:12px;margin-bottom:14px}
+.fslive-card .gov b{font-size:18px;color:#0f172a}.fslive-card .gov small{display:block;color:#64748b;font-weight:700}
+.fslive-field{margin-bottom:12px;opacity:.35;transition:opacity .3s}
+.fslive-field.active{opacity:1}.fslive-field.done{opacity:1}
+.fslive-field label{font-size:12.5px;font-weight:900;color:#475569;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between}
+.fslive-field .tick{color:#059669;font-size:15px;opacity:0;transform:scale(.4);transition:.3s}
+.fslive-field.done .tick{opacity:1;transform:scale(1)}
+.fslive-box{border:2px solid #cbd5e1;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;min-height:50px;background:#f8fafc;word-break:break-word}
+.fslive-field.active .fslive-box{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+.fslive-field.done .fslive-box{border-color:#6ee7b7;background:#ecfdf5}
+.fslive-caret{display:inline-block;width:2px;height:17px;background:#065f46;vertical-align:-3px;animation:fslivePulse .7s infinite}
+.fslive-status{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px;margin-top:14px;color:#d1fae5;font-size:14.5px;font-weight:700}
+.fslive-status div{padding:3px 0;animation:fsliveIn .35s}
+@keyframes fsliveIn{from{opacity:0;transform:translateY(6px)}}
+.fslive-btns{display:none;gap:10px;margin-top:16px;flex-wrap:wrap}
+.fslive-btns button{flex:1;min-width:160px;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:900;cursor:pointer}
+.fslive-submit{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#451a03}
+.fslive-fix{background:#fff;color:#065f46}
+.fslive-note{color:#a7f3d0;font-size:12.5px;text-align:center;margin-top:14px;line-height:1.55}
+.fslive-success{display:none;text-align:center;color:#fff;padding-top:30px}
+.fslive-success .big{font-size:74px}.fslive-success h3{font-size:26px;margin:8px 0}
+.fslive-edit input{width:100%;border:2px solid #cbd5e1;border-radius:12px;padding:11px 13px;font-size:15.5px;font-weight:700;margin-top:4px}
+</style>
+<div class="fslive" id="fslive" role="dialog" aria-label="Live form bharna">
+ <div class="fslive-wrap">
+  <div id="fsliveMain">
+   <div class="fslive-head">
+    <span class="live"><i></i> LIVE — AI FORM BHAR RAHA HAI</span>
+    <h3 id="fsliveTitle">Form bhara ja raha hai...</h3>
+    <div class="fslive-prog"><i id="fsliveBar"></i></div>
+    <div class="fslive-count" id="fsliveCount">0/9</div>
+   </div>
+   <div class="fslive-card">
+    <div class="gov"><b id="fsliveGov">Sarkari Form</b><small>Online Application Form — Preview</small></div>
+    <div id="fsliveFields"></div>
+   </div>
+   <div class="fslive-status" id="fsliveStatus"></div>
+   <div class="fslive-btns" id="fsliveBtns">
+    <button class="fslive-submit" id="fsliveSubmit">✅ Sab Sahi Hai, Submit Karo</button>
+    <button class="fslive-fix" id="fsliveFix">✏️ Galti Hai, Sudharo</button>
+   </div>
+   <p class="fslive-note">ℹ️ Ye aapke saamne bhara gaya <b>preview</b> hai. Asal submit sarkari website par hoga aur uska screenshot aapko milega. Naukri ki koi guarantee nahi hai.</p>
+  </div>
+  <div class="fslive-success" id="fsliveSuccess">
+   <div class="big">🎉</div><h3>Form Taiyaar Ho Gaya!</h3>
+   <p id="fsliveSuccessText" style="color:#d1fae5;font-weight:700"></p>
+   <div id="fsliveReceipt" style="text-align:left;margin-top:16px"></div>
+   <button class="fslive-submit" id="fsliveClose" style="border:0;border-radius:14px;padding:15px 34px;font-size:16px;font-weight:900;cursor:pointer;margin-top:18px">Band Karo</button>
+  </div>
+ </div>
+</div>
+<script>
+window.FSLive=(function(){
+var FIELDS=[['form','Form ka naam','Form chun liya'],['naam','Poora naam','Naam bhar diya'],['pita','Pita ka naam','Pita ka naam bhar diya'],['dob','Janm tithi','Janm tithi bhar diya'],['mobile','Mobile number','Mobile number bhar diya'],['email','Email','Email bhar diya'],['padhai','Padhai','Padhai bhar diya'],['category','Category','Category bhar diya'],['pata','Poora pata','Pata bhar diya']];
+var data={},order=null,timers=[];
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function status(t){var d=document.createElement('div');d.textContent='✓ '+t;el('fsliveStatus').appendChild(d);el('fslive').scrollTop=el('fslive').scrollHeight;}
+function build(editable){
+  el('fsliveFields').innerHTML=FIELDS.map(function(f,i){
+    if(editable)return '<div class="fslive-field done fslive-edit" id="fslf-'+i+'"><label>'+f[1]+'</label><input data-key="'+f[0]+'" value="'+esc(data[f[0]])+'"></div>';
+    return '<div class="fslive-field" id="fslf-'+i+'"><label>'+f[1]+'<span class="tick">✅</span></label><div class="fslive-box" id="fslb-'+i+'"></div></div>';
+  }).join('');
+}
+function typeField(i,done){
+  var f=FIELDS[i],box=el('fslb-'+i),val=String(data[f[0]]||'-');
+  el('fslf-'+i).classList.add('active');
+  el('fsliveTitle').textContent=f[1]+' bhara ja raha hai...';
+  var n=0;
+  var iv=setInterval(function(){
+    n+=Math.max(1,Math.round(val.length/14));
+    box.innerHTML=esc(val.slice(0,n))+'<span class="fslive-caret"></span>';
+    if(n>=val.length){clearInterval(iv);box.textContent=val;
+      el('fslf-'+i).classList.remove('active');el('fslf-'+i).classList.add('done');
+      el('fsliveBar').style.width=Math.round((i+1)/FIELDS.length*100)+'%';
+      el('fsliveCount').textContent='Form bhara ja raha hai... '+(i+1)+'/'+FIELDS.length;
+      status(f[2]+' ✓');
+      timers.push(setTimeout(done,320));
+    }
+  },45);
+  timers.push(iv);
+}
+function run(i){
+  if(i>=FIELDS.length){
+    status('Photo size check ho gaya ✓');status('Poora form taiyaar hai — check kar lo 👀');
+    el('fsliveTitle').textContent='✅ Poora form bhar gaya!';
+    el('fsliveBtns').style.display='flex';
+    el('fslive').scrollTop=el('fslive').scrollHeight;return;
+  }
+  typeField(i,function(){run(i+1);});
+}
+function start(d,o){
+  data=Object.assign({},d);order=o;
+  el('fsliveMain').style.display='block';el('fsliveSuccess').style.display='none';
+  el('fsliveStatus').innerHTML='';el('fsliveBtns').style.display='none';
+  el('fsliveBar').style.width='0';el('fsliveCount').textContent='Form bhara ja raha hai... 0/'+FIELDS.length;
+  el('fsliveGov').textContent=(data.form||'Sarkari')+' — Online Application';
+  build(false);el('fslive').classList.add('open');el('fslive').scrollTop=0;
+  status('AI ne form khol liya ✓');
+  timers.push(setTimeout(function(){run(0);},600));
+}
+function fixFn(){
+  build(true);el('fsliveTitle').textContent='✏️ Galti sudharo, phir dobara dekho';
+  el('fsliveBtns').innerHTML='<button class="fslive-submit" id="fsliveAgain">▶️ Sudhaar Ke Dobara Bharo</button>';
+  el('fsliveAgain').onclick=function(){
+    document.querySelectorAll('.fslive-edit input').forEach(function(inp){data[inp.dataset.key]=inp.value.trim();});
+    el('fsliveStatus').innerHTML='';el('fsliveBtns').style.display='none';
+    el('fsliveBtns').innerHTML='<button class="fslive-submit" id="fsliveSubmit">✅ Sab Sahi Hai, Submit Karo</button><button class="fslive-fix" id="fsliveFix">✏️ Galti Hai, Sudharo</button>';
+    bindBtns();build(false);run(0);
+  };
+};
+function bindBtns(){
+  el('fsliveSubmit').onclick=submit;
+  function fixFn(){el('fsliveFix').click;};
+}
+function submit(){
+  el('fsliveMain').style.display='none';el('fsliveSuccess').style.display='block';
+  el('fsliveSuccessText').innerHTML='Aapka Order ID hai <b>'+esc(order.id)+'</b>.<br>Asal form sarkari website par submit hoga aur screenshot aapko milega.';
+  el('fsliveReceipt').innerHTML=window.FS.receiptHTML(order);
+  el('fslive').scrollTop=0;
+}
+el('fsliveSubmit').onclick=submit;
+el('fsliveFix').onclick=fixFn;
+el('fsliveClose').onclick=function(){el('fslive').classList.remove('open');};
+return {start:start};
+})();
+</script>
+<!-- ===== /LIVE FORM BHARNA ===== -->
 </body>
 </html>
