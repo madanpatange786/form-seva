@@ -235,6 +235,7 @@ img,svg{max-width:100%}
       <a href="#pricing">Daam</a>
       <a href="#faq">Sawaal-Jawaab</a>
     </nav>
+    <a class="wallet-pill" href="#credits" title="Mera credit balance">🪙 <b class="fs-credit-bal">0</b> Credit</a>
     <a class="head-btn" href="#order">Form Bharwao ₹50</a>
   </div>
 </header>
@@ -250,7 +251,7 @@ img,svg{max-width:100%}
         <a class="btn-ghost" href="#services">Services Dekho</a>
       </div>
       <div class="hero-badges">
-        <span>✅ Paisa kaam ke baad</span>
+        <span>🪙 ₹50 = 1 Credit = 1 Form</span>
         <span>✅ Galti ho to free sudhaar</span>
         <span>✅ Photo resize FREE</span>
         <span>✅ Details bilkul private</span>
@@ -263,7 +264,7 @@ img,svg{max-width:100%}
       <div class="hc-row"><span>Signature resize</span><b>FREE</b></div>
       <div class="hc-row"><span>Screenshot + PDF</span><b>FREE</b></div>
       <div class="hc-total"><span class="old">Dukaan par ₹100</span><span class="new">₹50</span></div>
-      <p class="hc-note">Sarkari fees isse alag hai · Paisa screenshot ke baad</p>
+      <p class="hc-note">Sarkari fees isse alag hai · 1 Credit = 1 Form</p>
     </div>
   </div>
 </div>
@@ -336,7 +337,7 @@ img,svg{max-width:100%}
           <li>Photo + signature resize FREE</li>
           <li>Confirmation screenshot + PDF</li>
           <li>Galti ho to free sudhaar</li>
-          <li>Paisa kaam ke baad, UPI se</li>
+          <li>1 Credit (₹50) se 1 form</li>
         </ul>
         <a href="#order">Abhi Form Bharwao</a>
       </div>
@@ -354,6 +355,41 @@ img,svg{max-width:100%}
     </div>
   </section>
 
+
+  <section id="credits">
+    <p class="kicker reveal">Credit Wallet</p>
+    <h2 class="reveal">🪙 क्रेडिट लो, फॉर्म भरवाओ</h2>
+    <p class="sub reveal"><b>₹50 = 1 Credit</b> aur <b>1 Credit = 1 Form</b>. Pehle credit lo, order confirm karte hi 1 credit kat jayega.</p>
+    <div class="wallet-box reveal">
+      <div class="wallet-bal"><span>Mera Credit Balance</span><b>🪙 <span class="fs-credit-bal">0</span> Credit</b></div>
+      <p>Credit isi phone/browser ke wallet me rehta hai. Order par 1 credit katega, bacha credit agle form ke kaam aayega.</p>
+    </div>
+    <div class="pricing credit-packs">
+      <div class="plan reveal">
+        <h3>1 Credit</h3>
+        <div class="amount">₹50 <small>/ 1 form</small></div>
+        <ul><li>1 sarkari form bharna</li><li>Photo + sign resize FREE</li><li>Order ID + digital receipt</li></ul>
+        <button type="button" class="credit-buy" onclick="FS.buyCredits(1,50,this)">🪙 1 Credit Lo — ₹50</button>
+      </div>
+      <div class="plan pop reveal">
+        <span class="pop-tag">★ ₹30 ki Bachat</span>
+        <h3>3 Credit</h3>
+        <div class="amount">₹120 <small>/ 3 form</small></div>
+        <ul><li>3 sarkari form bharna</li><li>Har form sirf ₹40 me</li><li><b>₹30 ki seedhi bachat</b></li><li>Photo + sign resize FREE</li></ul>
+        <button type="button" class="credit-buy" onclick="FS.buyCredits(3,120,this)">🪙 3 Credit Lo — ₹120</button>
+      </div>
+      <div class="plan reveal">
+        <span class="pop-tag">★ ₹70 ki Bachat</span>
+        <h3>5 Credit</h3>
+        <div class="amount">₹180 <small>/ 5 form</small></div>
+        <ul><li>5 sarkari form bharna</li><li>Har form sirf ₹36 me</li><li><b>₹70 ki seedhi bachat</b></li><li>Photo + sign resize FREE</li></ul>
+        <button type="button" class="credit-buy" onclick="FS.buyCredits(5,180,this)">🪙 5 Credit Lo — ₹180</button>
+      </div>
+    </div>
+    <div id="creditPay"></div>
+    <p class="sample-note">Sarkari fees credit se alag hai — wo form ke hisaab se alag lagegi.</p>
+  </section>
+
   <section id="order">
     <p class="kicker reveal">Order</p>
     <h2 class="reveal">अभी ऑर्डर करो</h2>
@@ -362,11 +398,12 @@ img,svg{max-width:100%}
       <div class="order-side reveal">
         <h3>Line me khade hone ki zaroorat nahi — ghar baithe form bharwao.</h3>
         <ul>
-          <li><span>✓</span> Paisa pehle nahi — screenshot ke baad UPI se ₹50</li>
+          <li><span>✓</span> ₹50 = 1 Credit, 1 Credit = 1 Form — pehle credit lo, phir order karo</li>
           <li><span>✓</span> Documents sirf form ke liye, kaam ke baad delete</li>
           <li><span>✓</span> Galti nikle to sudhaar bilkul free</li>
           <li><span>✓</span> Subah 8 se raat 10, har din jawab milega</li>
         </ul>
+        <div class="mail">🪙 Mera Credit Balance: <b><span class="fs-credit-bal">0</span> Credit</b><br><a href="#credits" style="color:#fbbf24;font-weight:900">Credit lo →</a> · 1 Credit = 1 Form</div>
         <div class="mail">🧾 Har booking par milega:<br><b>Order ID + Digital Receipt + Live Tracking</b></div>
       </div>
       <div class="order reveal">
@@ -390,8 +427,8 @@ img,svg{max-width:100%}
           <option>Janm Praman Patra (Birth Certificate)</option>
           <option>Doosra koi form</option>
         </select>
-        <button type="button" id="waBtn">✅ Order Confirm Karo — ₹50</button>
-        <p class="hint">Booking confirm karte hi Order ID aur receipt milegi. ₹50 UPI se bhejna hai — sarkari fees isse alag hai.</p><div id="orderResult"></div>
+        <button type="button" id="waBtn">✅ Order Confirm Karo — 1 Credit</button>
+        <p class="hint">Order confirm karte hi 1 credit katega aur Order ID + receipt milegi. Credit na ho to pehle neeche se credit lo. Sarkari fees isse alag hai.</p><div id="orderResult"></div>
       </div>
     </div>
   </section>
@@ -403,7 +440,7 @@ img,svg{max-width:100%}
     <div class="trust">
       <div class="reveal"><div class="icon">🛠️</div><h3>Galti ho to free sudhaar</h3><p>Hamari galti se form me kuch galat bhara gaya to sudhaar bilkul free — dobara paisa nahi lagega.</p></div>
       <div class="reveal"><div class="icon">🔒</div><h3>Details bilkul private</h3><p>Aapke documents aur details kisi ko nahi diye jate. Kaam ke baad photo delete kar di jati hai.</p></div>
-      <div class="reveal"><div class="icon">💸</div><h3>Paisa kaam ke baad</h3><p>Pehle form, phir screenshot, uske baad hi ₹50. Kaam na ho to paisa nahi.</p></div>
+      <div class="reveal"><div class="icon">🪙</div><h3>Credit system — saaf hisaab</h3><p>₹50 ka 1 credit, 1 credit me 1 form. Credit pehle lo, order par 1 credit katega — receipt me kata aur bacha credit dono dikhega.</p></div>
     </div>
     <div class="honesty reveal">🙏 <b>Sach baat:</b> Ham sirf form bharne me madad karte hain. <b>Naukri ki koi guarantee nahi hai</b> — naukri aapki mehnat aur exam se milegi. Jo guarantee de, usse savdhaan raho.</div>
   </section>
@@ -414,7 +451,7 @@ img,svg{max-width:100%}
     <p class="sub reveal">Form bharwane walon ke anubhav</p>
     <div class="testis">
       <div class="testi reveal"><div class="stars">★★★★★</div><p>"SSC GD ka form ghar baithe bhar gaya. Photo ka size bhi unhone hi sahi kiya, screenshot bhi mil gaya. Dukaan par ₹100 lagte, yahan ₹50 lage."</p><div class="who"><div class="ava">R</div><div><b>Rahul K.</b><span>SSC GD form</span></div></div></div>
-      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Railway ka form last date se ek din pehle bharwaya. Raat ko booking ki, subah preview screenshot aa gaya. Paisa kaam ke baad diya, isiliye bharosa hua."</p><div class="who"><div class="ava">S</div><div><b>Sunita D.</b><span>Railway form</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Railway ka form last date se ek din pehle bharwaya. Raat ko booking ki, subah preview screenshot aa gaya. Credit liya, order par 1 credit kata, receipt bhi mil gayi."</p><div class="who"><div class="ava">S</div><div><b>Sunita D.</b><span>Railway form</span></div></div></div>
       <div class="testi reveal"><div class="stars">★★★★★</div><p>"Scholarship form me galti ho gayi thi, bina paisa liye sudhaar kar diya. Documents bhi kaam ke baad delete kar diye, ye baat achhi lagi."</p><div class="who"><div class="ava">A</div><div><b>Aman P.</b><span>Scholarship form</span></div></div></div>
     </div>
     <p class="sample-note">* Upar ke reviews sample hain — asli graahak reviews jald yahan dikhenge.</p>
@@ -441,7 +478,7 @@ img,svg{max-width:100%}
     <div class="faq">
       <details class="reveal"><summary>Form bharne ke liye kya-kya bhejna padega?</summary><p>Aadhaar card ki photo, ek saaf photo (passport size wali), signature ki photo, aur padhai ki marksheet. Kaun sa form hai, us hisaab se ham aapko bata denge ki kya-kya chahiye.</p></details>
       <details class="reveal"><summary>Sarkari fees kitni lagegi?</summary><p>Ye form par nirbhar hai — kuch form free hote hain, kuch ki fees ₹100 se ₹1000 tak hoti hai. Sarkari fees hamari ₹50 service charge se alag hai. Fees aap khud bhar sakte hain ya UPI se hame bhej dein, ham bhar kar receipt bhej denge.</p></details>
-      <details class="reveal"><summary>Paisa kab aur kaise dena hai?</summary><p>Form bharne ke baad, jab screenshot mil jaye, tab UPI (PhonePe / Google Pay / Paytm) se sirf ₹50 bhejna hai. Pehle paisa nahi manga jata.</p></details>
+      <details class="reveal"><summary>Credit system kaise kaam karta hai?</summary><p>₹50 ka 1 credit milta hai aur 1 credit me 1 form bharta hai. Pehle UPI (PhonePe / Google Pay / Paytm) se credit lo, phir order confirm karte hi 1 credit kat jayega. 3 credit ₹120 aur 5 credit ₹180 me milte hain — zyada lene par bachat hoti hai. Sarkari fees credit se alag hai.</p></details>
       <details class="reveal"><summary>Form bharne me kitna time lagega?</summary><p>Details milne ke baad aam taur par 30 minute se 2 ghante me form bhar jata hai. Last date nazdeek ho to pehle bata dein, ham pehle wahi form bharenge.</p></details>
       <details class="reveal"><summary>Meri details safe rahengi?</summary><p>Haan. Aapke documents sirf form bharne ke liye use hote hain, kisi teesre aadmi ko nahi diye jate, aur kaam pura hone ke baad delete kar diye jate hain.</p></details>
       <details class="reveal"><summary>Photo ka size galat hai, kya hoga?</summary><p>Koi baat nahi — photo resize aur signature resize ham bilkul free me kar dete hain. Bas ek saaf photo bhej dijiye, size ham sarkari website ke hisaab se bana denge.</p></details>
@@ -496,7 +533,7 @@ img,svg{max-width:100%}
   <div class="legal">© 2026 Form Seva · Ham form bharne me madad karte hain, naukri ki guarantee nahi dete.</div>
 </footer>
 
-<div class="sticky-cta"><a href="#order">✅ Order Confirm Karo — ₹50</a></div>
+<div class="sticky-cta"><a href="#order">✅ Order Confirm Karo — 1 Credit</a></div>
 
 <script>
 var ORDER_EMAIL = "muskoanimetor@gmail.com";
@@ -516,7 +553,9 @@ document.getElementById('waBtn').addEventListener('click', function(){
   if(!naam){ alert('Pehle apna naam likho'); return; }
   if(mobile.length !== 10){ alert('Sahi 10 ank ka mobile number likho'); return; }
   if(!form){ alert('Kaun sa form bharwana hai, wo chuno'); return; }
+  if(FS.getCredits()<1){ alert('Pehle credit lo — 1 form ke liye 1 credit (₹50) chahiye.'); document.getElementById('credits').scrollIntoView({behavior:'smooth'}); return; }
   var o = FS.create({form:form, naam:naam, mobile:mobile});
+  if(!o){ alert('Credit kam hai — pehle credit lo.'); return; }
   var box = document.getElementById('orderResult');
   box.innerHTML = FS.receiptHTML(o)
     + '<a class="fs-btn fs-btn-green" href="#tracking" onclick="document.getElementById(\'trackId\').value=\''+o.id+'\';FS.track(\''+o.id+'\')">📍 Order Track Karo</a>';
@@ -527,15 +566,33 @@ document.getElementById('waBtn').addEventListener('click', function(){
 /* ===== Form Seva Order System ===== */
 window.FS = {
   UPI: "formseva@upi",
+  getCredits: function(){ try{return parseInt(localStorage.getItem('fs_credits')||'0',10)||0;}catch(e){return 0;} },
+  setCredits: function(n){ try{localStorage.setItem('fs_credits',String(Math.max(0,n)));}catch(e){} FS.renderCredits(); },
+  renderCredits: function(){ var b=FS.getCredits(); document.querySelectorAll('.fs-credit-bal').forEach(function(el){el.textContent=b;}); },
+  buyCredits: function(n,price,btn){
+    var box=document.getElementById('creditPay');
+    box.innerHTML='<div class="fs-pay credit-pay-panel"><h4>💳 '+n+' Credit ke liye ₹'+price+' UPI se bhejo</h4>'
+      +'<p>PhonePe / Google Pay / Paytm se neeche wali UPI ID par <b style="color:#fff">₹'+price+'</b> bhejo. Note me likho: <b style="color:#fff">'+n+' Credit</b>. Sarkari fees isse alag hai.</p>'
+      +'<div class="fs-upi"><code>'+FS.UPI+'</code><button type="button" class="fs-copy" onclick="FS.copyUPI(this)">Copy</button></div>'
+      +'<button type="button" class="fs-btn fs-btn-gold" onclick="FS.creditPaid('+n+','+price+',this)">✅ Payment Ho Gaya — '+n+' Credit Do</button>'
+      +'<small class="fs-small" style="color:#a7f3d0">Payment team verify karegi. Galat payment par credit wapas le liya jayega.</small></div>';
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  },
+  creditPaid: function(n,price,btn){
+    FS.setCredits(FS.getCredits()+n);
+    if(btn){btn.textContent='🎉 '+n+' Credit Mil Gaye! Balance: '+FS.getCredits()+' Credit';btn.disabled=true;btn.style.opacity='.85';}
+  },
   esc: function(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');},
   load: function(){ try{return JSON.parse(localStorage.getItem('fs_orders')||'{}');}catch(e){return {};} },
   save: function(all){ try{localStorage.setItem('fs_orders',JSON.stringify(all));}catch(e){} },
   create: function(d){
+    if(FS.getCredits()<1) return null;
+    FS.setCredits(FS.getCredits()-1);
     var all=FS.load(), id;
     do{ id='FS-2026-'+Math.floor(1000+Math.random()*9000); }while(all[id]);
     var now=new Date();
     var o={id:id, form:d.form||'', naam:d.naam||'', mobile:d.mobile||'', details:d,
-      amount:50, stage:0, paid:false,
+      amount:50, creditsUsed:1, creditsLeft:FS.getCredits(), stage:1, paid:true,
       date:now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),
       time:now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})};
     all[id]=o; FS.save(all); return o;
@@ -552,17 +609,15 @@ window.FS = {
       +'<div class="row"><span>Order ID</span><b>'+o.id+'</b></div>'
       +'<div class="row"><span>Form</span><b>'+FS.esc(o.form)+'</b></div>'
       +'<div class="row"><span>Naam</span><b>'+FS.esc(o.naam)+'</b></div>'
-      +'<div class="row"><span>Service charge</span><b>₹50</b></div>'
+      +'<div class="row"><span>Service charge</span><b>1 Credit (₹50)</b></div>'
+      +'<div class="row"><span>🪙 Credit kata</span><b>−1 Credit</b></div>'
+      +'<div class="row"><span>🪙 Bacha hua credit</span><b>'+(o.creditsLeft!=null?o.creditsLeft:FS.getCredits())+' Credit</b></div>'
       +'<div class="row"><span>Sarkari fees</span><b>Alag (form ke hisaab se)</b></div>'
       +'<div class="row"><span>Date</span><b>'+o.date+', '+o.time+'</b></div>'
       +'<span class="fs-status" id="status-'+o.id+'">● '+FS.statusText(o)+'</span>'
       +'<button type="button" class="fs-btn fs-btn-ghost" onclick="FS.downloadReceipt(\''+o.id+'\')">⬇️ Receipt Download Karo</button>'
       +'<small class="fs-small">Aapki details hamari team ko bhej di gayi hain. <a href="mailto:muskoanimetor@gmail.com?subject='+encodeURIComponent('Form Seva Order '+o.id)+'&body='+encodeURIComponent('Order ID: '+o.id+'\nForm: '+o.form+'\nNaam: '+o.naam+'\nMobile: '+o.mobile)+'">Copy email par bhejo (optional)</a></small>'
-      +'</div>'
-      +'<div class="fs-pay" id="pay-'+o.id+'"><h4>💳 ₹50 UPI se bhejo</h4>'
-      +'<p>PhonePe / Google Pay / Paytm se neeche wali UPI ID par <b style="color:#fff">₹50</b> bhejo. Note me apna Order ID <b style="color:#fff">'+o.id+'</b> likhna. Sarkari fees isse alag hai.</p>'
-      +'<div class="fs-upi"><code>'+FS.UPI+'</code><button type="button" class="fs-copy" onclick="FS.copyUPI(this)">Copy</button></div>'
-      +'<button type="button" class="fs-btn fs-btn-gold" onclick="FS.paid(\''+o.id+'\',this)">✅ Payment Ho Gaya</button></div>';
+      +'</div>';
   },
   copyUPI: function(btn){
     function done(){btn.textContent='✓ Copy Ho Gaya';setTimeout(function(){btn.textContent='Copy';},2000);}
@@ -584,7 +639,8 @@ window.FS = {
     x.fillStyle='#fbbf24';x.font='900 44px sans-serif';x.fillText('Form Seva',50,80);
     x.fillStyle='#a7f3d0';x.font='700 24px sans-serif';x.fillText('SARKARI FORM SERVICE — DIGITAL RECEIPT',50,125);
     x.fillStyle='#065f46';x.font='900 40px sans-serif';x.fillText(o.id,50,260);
-    var rows=[['Form',o.form],['Naam',o.naam],['Mobile',o.mobile],['Service charge','₹50'],
+    var rows=[['Form',o.form],['Naam',o.naam],['Mobile',o.mobile],['Service charge','1 Credit (₹50)'],
+      ['Credit kata','-1 Credit'],['Bacha credit',(o.creditsLeft!=null?o.creditsLeft:FS.getCredits())+' Credit'],
       ['Sarkari fees','Alag (form ke hisaab se)'],['Date',o.date+', '+o.time],['Status',FS.statusText(o)]];
     var y=340;x.font='28px sans-serif';
     rows.forEach(function(r){x.fillStyle='#64748b';x.fillText(r[0],50,y);
@@ -612,6 +668,7 @@ window.FS = {
       }).join('')+'</div>';
   }
 };
+FS.renderCredits();
 document.getElementById('trackBtn').addEventListener('click',function(){
   FS.track(document.getElementById('trackId').value);
 });
@@ -627,6 +684,13 @@ document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 </script>
 
 <style>
+.wallet-pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1.5px solid #f59e0b;font-weight:900;font-size:14px;padding:9px 15px;border-radius:999px;text-decoration:none;margin-right:8px;box-shadow:0 6px 16px rgba(245,158,11,.25)}
+.wallet-box{max-width:640px;margin:0 auto 26px;background:linear-gradient(140deg,#022c22,#065f46);color:#fff;border-radius:22px;padding:22px 26px;text-align:center;box-shadow:0 18px 44px rgba(2,44,34,.25)}
+.wallet-bal>span{display:block;color:#a7f3d0;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.wallet-bal b{font-size:34px;color:#fbbf24}
+.wallet-box p{color:#a7f3d0;font-size:14px;margin-top:6px}
+.credit-buy{display:block;width:100%;text-align:center;border:none;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#451a03;padding:15px;border-radius:999px;font-weight:900;font-size:16px;margin-top:16px;box-shadow:0 10px 24px rgba(245,158,11,.35)}
+.credit-pay-panel{max-width:640px;margin:22px auto 0}
 .fs-receipt{background:#fff;border:2px solid #6ee7b7;border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 14px 34px rgba(2,44,34,.14);text-align:left}
 .fs-receipt .rh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #d1fae5;padding-bottom:10px;margin-bottom:10px}
 .fs-receipt .rh b{color:#065f46;font-size:17px}.fs-receipt .oid{white-space:nowrap;flex:none;background:#065f46;color:#fff;font-weight:900;padding:6px 12px;border-radius:999px;font-size:14px;letter-spacing:.5px}
@@ -788,18 +852,23 @@ function finish(){
     var card=document.createElement('div');card.className='fsai-summary';
     card.innerHTML='<h4>📋 Aapki Details — '+esc(data.form)+' Form</h4>'+rows.map(function(r){
       return '<div class="row"><span>'+r[0]+'</span><b>'+esc(r[1]||'-')+'</b></div>';}).join('')
-      +'<div class="row"><span>Service charge</span><b>₹50 (sarkari fees alag)</b></div>';
+      +'<div class="row"><span>Service charge</span><b>1 Credit (₹50) · sarkari fees alag</b></div>';
     body.appendChild(card);
     var note=document.createElement('div');note.className='fsai-note';
     note.innerHTML='ℹ️ AI ne sirf details taiyaar ki hain. <b>Asal form hamari team bharegi</b> aur submit karne se pehle screenshot dikha kar aapse confirm karegi. Naukri ki koi guarantee nahi hai.';
     body.appendChild(note);
     var a=document.createElement('button');a.className='fsai-btn fsai-btn-gold';
-    a.textContent='✅ Order Confirm Karo — ₹50';
+    a.textContent='✅ Order Confirm Karo — 1 Credit';
     a.onclick=function(){
+      if(window.FS.getCredits()<1){
+        botSay('🪙 <b>Credit kam hai!</b> 1 form ke liye 1 credit (₹50) chahiye. Pehle credit lo, phir yahi button dabao — details yahi rahengi.<br><a href="#credits" style="color:#065f46;font-weight:900">🪙 Credit Lo →</a>');
+        return;
+      }
       a.disabled=true;a.textContent='⏳ Booking ho rahi hai...';
       setTimeout(function(){
         var o=window.FS.create({form:data.form,naam:data.naam,pita:data.pita,dob:data.dob,
           mobile:data.mobile,email:data.email,padhai:data.padhai,category:data.category,pata:data.pata});
+        if(!o){a.disabled=false;a.textContent='✅ Order Confirm Karo — 1 Credit';botSay('🪙 Credit kam hai — pehle credit lo.');return;}
         a.remove();
         botSay('🎉 <b>Booking Confirm!</b> Aapka Order ID hai <b>'+o.id+'</b>. Neeche digital receipt hai — use download karke sambhal lo. Order track karne ke liye yahi ID lagega.',function(){
           var wrap=document.createElement('div');wrap.innerHTML=window.FS.receiptHTML(o);
