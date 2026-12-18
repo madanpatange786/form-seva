@@ -9,198 +9,480 @@
 <meta property="og:title" content="Form Seva — Sarkari Form Sirf ₹50 Me">
 <meta property="og:description" content="Xerox wala ₹100 leta hai, ham sirf ₹50 me sarkari form bharte hain. Email par order karo, kaam ho jayega.">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23059669'/%3E%3Cstop offset='1' stop-color='%23065f46'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M20 12h16l8 8v32H20z' fill='%23fff'/%3E%3Cpath d='M36 12v8h8z' fill='%23fde68a'/%3E%3Cpath d='M26 34l5 5 9-10' stroke='%23059669' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--green:#0a7d3c;--dark:#0b3d20;--saffron:#f4791f;--bg:#fff8f0;--card:#ffffff;--text:#1c1c1c;--muted:#5a5a5a}
-body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(135deg,var(--dark),var(--green));color:#fff;padding:14px 0;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:22px;font-weight:800;letter-spacing:.3px}
-.logo span{color:#ffd166}
-.head-btn{background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
-.hero{text-align:center;padding:38px 16px 30px;background:linear-gradient(180deg,#e8f7ee,var(--bg))}
-.hero h1{font-size:30px;line-height:1.3;color:var(--dark)}
-.hero h1 .price{color:var(--saffron);white-space:nowrap}
-.hero p{margin:14px auto 0;max-width:560px;color:var(--muted);font-size:16px}
-.hero .strike{text-decoration:line-through;color:#c0392b;font-weight:700}
-.cta{display:inline-block;margin-top:22px;background:#25d366;color:#fff;font-size:18px;font-weight:800;text-decoration:none;padding:15px 32px;border-radius:999px;box-shadow:0 6px 18px rgba(37,211,102,.4)}
-.cta small{display:block;font-size:12px;font-weight:600;opacity:.92}
-.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
-.badges span{background:#fff;border:1px solid #cdeeda;color:var(--dark);font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px}
-section{padding:30px 0 6px}
-h2{font-size:23px;color:var(--dark);text-align:center;margin-bottom:6px}
-.sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px}
-.steps{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:620px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--card);border-radius:16px;padding:20px 16px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.06);border-top:4px solid var(--green)}
-.step .num{width:42px;height:42px;margin:0 auto 10px;background:var(--green);color:#fff;font-size:20px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{font-size:14px;color:var(--muted)}
-.note{background:#fff3e0;border:1px dashed var(--saffron);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px;text-align:center}
-.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:620px){.forms{grid-template-columns:repeat(3,1fr)}}
-.form-card{background:var(--card);border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.06);cursor:pointer;border:2px solid transparent;transition:border-color .15s}
-.form-card:hover,.form-card:active{border-color:var(--green)}
-.form-card .icon{font-size:30px}
-.form-card h3{font-size:15px;margin:6px 0 2px}
-.form-card p{font-size:12px;color:var(--muted)}
-.form-card .rs{margin-top:8px;font-weight:800;color:var(--green);font-size:16px}
-.free-strip{background:var(--dark);color:#fff;text-align:center;border-radius:14px;padding:16px;margin-top:18px;font-size:15px}
-.free-strip b{color:#ffd166}
-.order{background:var(--card);border-radius:18px;padding:24px 18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-.order label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-.order input,.order select{width:100%;padding:13px 14px;border:1.5px solid #d8d8d8;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
-.order input:focus,.order select:focus{outline:none;border-color:var(--green)}
-.order button{width:100%;margin-top:20px;background:#25d366;color:#fff;border:none;font-size:18px;font-weight:800;padding:15px;border-radius:12px;cursor:pointer;font-family:inherit}
-.order .hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
-.trust{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:620px){.trust{grid-template-columns:repeat(3,1fr)}}
-.trust div{background:#e8f7ee;border-radius:14px;padding:18px 14px;text-align:center}
-.trust .icon{font-size:28px}
-.trust h3{font-size:15px;margin:6px 0 4px;color:var(--dark)}
-.trust p{font-size:13.5px;color:var(--muted)}
-details{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-summary{font-weight:700;cursor:pointer;font-size:15.5px;color:var(--dark)}
-details p{margin-top:8px;font-size:14.5px;color:#333}
-.ad{background:#eee;border:1.5px dashed #bbb;color:#888;text-align:center;padding:26px 10px;border-radius:12px;font-size:13px;margin:26px 0 6px}
-.honesty{background:#fdecea;border:1.5px solid #e57373;border-radius:12px;padding:14px 16px;font-size:14.5px;text-align:center;margin-top:22px}
-footer{background:var(--dark);color:#cfe8d8;text-align:center;padding:26px 16px 90px;margin-top:34px;font-size:13.5px}
-footer b{color:#fff}
-.sticky-wa{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 16px;box-shadow:0 -3px 14px rgba(0,0,0,.14);z-index:10}
-.sticky-wa a{display:block;max-width:760px;margin:0 auto;background:#25d366;color:#fff;text-align:center;font-weight:800;font-size:17px;text-decoration:none;padding:14px;border-radius:12px}
+:root{
+--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;
+--brand:#059669;--brand2:#065f46;--deep:#022c22;--gold:#f59e0b;--gold2:#fbbf24;
+--shadow:0 10px 30px rgba(2,44,34,.10);--shadow2:0 20px 45px rgba(2,44,34,.16);--r:20px}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shine{from{background-position:0% 50%}to{background-position:200% 50%}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none;filter:drop-shadow(0 6px 14px rgba(5,150,105,.35))}
+.brand .name{font-size:23px;font-weight:900;letter-spacing:-.5px;line-height:1.05}
+.brand .name em{font-style:normal;background:linear-gradient(90deg,var(--brand),#10b981);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .tag{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+nav{display:none;gap:26px;font-weight:700;font-size:15px}
+nav a{text-decoration:none;color:#334155;position:relative;padding:4px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .3s}
+nav a:hover:after{width:100%}
+@media(min-width:860px){nav{display:flex}}
+.head-btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:999px;font-size:14.5px;white-space:nowrap;box-shadow:0 8px 20px rgba(5,150,105,.35);transition:transform .2s,box-shadow .2s}
+.head-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(5,150,105,.45)}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% -10%,rgba(251,191,36,.35),transparent 60%),radial-gradient(800px 520px at -10% 110%,rgba(16,185,129,.45),transparent 60%),linear-gradient(140deg,#022c22 0%,#065f46 55%,#047857 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+.hero .wrap{position:relative;display:grid;gap:36px;padding:56px 20px 64px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr;padding:76px 20px 84px}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700;animation:fadeUp .7s both}
+.pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;font-weight:900;letter-spacing:-.5px;margin-top:20px;animation:fadeUp .7s .08s both}
+.hero h1 .price{background:linear-gradient(90deg,#fde68a,var(--gold2),#fde68a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;white-space:nowrap}
+.hero p.lead{margin-top:18px;font-size:17.5px;color:#d1fae5;max-width:560px;animation:fadeUp .7s .16s both}
+.hero p.lead .strike{text-decoration:line-through;color:#fca5a5;font-weight:800}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;animation:fadeUp .7s .24s both}
+.btn-gold{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#451a03;font-size:17.5px;font-weight:900;text-decoration:none;padding:16px 34px;border-radius:999px;box-shadow:0 14px 32px rgba(245,158,11,.45);transition:transform .2s}
+.btn-gold:hover{transform:translateY(-3px) scale(1.02)}
+.btn-ghost{display:inline-block;border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:999px;transition:background .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;animation:fadeUp .7s .32s both}
+.hero-badges span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px}
+/* hero card mock */
+.hero-card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:floaty 5s ease-in-out infinite;max-width:420px;margin:0 auto;width:100%}
+.hero-card .hc-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:14px}
+.hero-card .hc-top b{font-size:16px}
+.hc-status{background:#dcfce7;color:#166534;font-size:12px;font-weight:900;padding:5px 12px;border-radius:999px}
+.hc-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f1f5f9;font-size:14.5px}
+.hc-row span{color:var(--muted)} .hc-row b{font-weight:800}
+.hc-total{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+.hc-total .old{color:#94a3b8;text-decoration:line-through;font-weight:700}
+.hc-total .new{font-size:34px;font-weight:900;color:var(--brand)}
+.hc-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* ===== Stats ===== */
+.stats{margin-top:-34px;position:relative;z-index:5}
+.stats .box{background:#fff;border-radius:var(--r);box-shadow:var(--shadow2);display:grid;grid-template-columns:repeat(2,1fr);overflow:hidden;border:1px solid var(--line)}
+@media(min-width:820px){.stats .box{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:24px 14px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat:nth-child(2n){border-right:none}
+@media(min-width:820px){.stat{border-bottom:none}.stat:nth-child(2n){border-right:1px solid var(--line)}.stat:last-child{border-right:none}}
+.stat .n{font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--brand2),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+
+/* ===== Sections ===== */
+section{padding:64px 0 8px}
+.kicker{text-align:center;font-size:12.5px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:var(--brand)}
+h2{font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:-.5px;text-align:center;margin-top:8px}
+.sub{text-align:center;color:var(--muted);font-size:15.5px;margin:10px auto 36px;max-width:620px}
+
+/* process timeline */
+.timeline{position:relative;display:grid;gap:18px}
+@media(min-width:820px){.timeline{grid-template-columns:repeat(3,1fr)}}
+.timeline:before{display:none}
+@media(min-width:820px){.timeline:before{display:block;content:"";position:absolute;top:34px;left:16%;right:16%;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--brand) 0 10px,transparent 10px 20px);opacity:.45}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 24px;text-align:center;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.step .num{position:relative;z-index:2;width:68px;height:68px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;background:linear-gradient(140deg,#10b981,var(--brand2));box-shadow:0 12px 26px rgba(5,150,105,.4),0 0 0 8px #ecfdf5}
+.step h3{font-size:18.5px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--muted)}
+.note{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px dashed var(--gold);border-radius:16px;padding:16px 20px;font-size:14.5px;margin-top:22px;text-align:center;color:#78350f}
+
+/* services */
+.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:700px){.forms{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.forms{grid-template-columns:repeat(4,1fr)}}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 16px 22px;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(2,44,34,.05);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.form-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--gold));transform:scaleX(0);transition:transform .3s}
+.form-card:hover{transform:translateY(-7px);box-shadow:var(--shadow2);border-color:#a7f3d0}
+.form-card:hover:before{transform:scaleX(1)}
+.form-card .icon{width:62px;height:62px;margin:0 auto;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(140deg,#ecfdf5,#d1fae5)}
+.form-card h3{font-size:16.5px;margin:14px 0 3px}
+.form-card p{font-size:12.5px;color:var(--muted)}
+.form-card .rs{margin-top:12px;display:inline-block;font-weight:900;color:var(--brand2);background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 16px;border-radius:999px;font-size:15px}
+.free-strip{margin-top:24px;border-radius:var(--r);padding:22px;text-align:center;color:#fff;font-size:16px;background:radial-gradient(500px 200px at 90% 0%,rgba(251,191,36,.4),transparent 60%),linear-gradient(135deg,var(--deep),var(--brand2));box-shadow:var(--shadow2)}
+.free-strip b{color:var(--gold2)}
+
+/* pricing */
+.pricing{display:grid;gap:18px;align-items:stretch}
+@media(min-width:820px){.pricing{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:32px 26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.plan.pop{border:none;color:#fff;background:radial-gradient(500px 260px at 90% -10%,rgba(251,191,36,.45),transparent 60%),linear-gradient(150deg,var(--brand2),var(--deep));transform:scale(1.02)}
+.plan.pop:hover{transform:scale(1.02) translateY(-6px)}
+.plan .pop-tag{align-self:flex-start;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#451a03;font-size:12px;font-weight:900;letter-spacing:1px;padding:5px 14px;border-radius:999px;text-transform:uppercase}
+.plan h3{font-size:19px;margin-top:12px}
+.plan .amount{font-size:46px;font-weight:900;margin:8px 0 2px}
+.plan .amount small{font-size:15px;font-weight:700;color:var(--muted)}
+.plan.pop .amount small{color:#a7f3d0}
+.plan ul{list-style:none;margin:18px 0 24px;display:grid;gap:11px;font-size:14.5px;flex:1}
+.plan li{display:flex;gap:10px}.plan li:before{content:"✓";font-weight:900;color:var(--brand)}
+.plan.pop li:before{color:var(--gold2)}
+.plan a{text-align:center;text-decoration:none;font-weight:900;padding:14px;border-radius:14px;background:#ecfdf5;color:var(--brand2);border:1.5px solid #a7f3d0;transition:background .2s}
+.plan a:hover{background:#d1fae5}
+.plan.pop a{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#451a03;border:none}
+
+/* order */
+.order-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){.order-grid{grid-template-columns:1fr 1.1fr}}
+.order-side{background:radial-gradient(500px 300px at 100% 0%,rgba(251,191,36,.35),transparent 60%),linear-gradient(150deg,var(--brand2),var(--deep));color:#fff;border-radius:24px;padding:34px 30px;box-shadow:var(--shadow2)}
+.order-side h3{font-size:24px;line-height:1.35}
+.order-side ul{list-style:none;margin-top:20px;display:grid;gap:14px;font-size:15px}
+.order-side li{display:flex;gap:12px}.order-side li span{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:13px}
+.order-side .mail{margin-top:24px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;font-size:14.5px;word-break:break-all}
+.order-side .mail a{color:var(--gold2);font-weight:800;text-decoration:none}
+.order{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow2)}
+.order label{display:block;font-weight:800;font-size:14px;margin:16px 0 7px}
+.order label:first-child{margin-top:0}
+.order input,.order select{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;font-family:inherit;background:#f8fafc;transition:border-color .2s,background .2s}
+.order input:focus,.order select:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(5,150,105,.14)}
+.order button{width:100%;margin-top:24px;border:none;cursor:pointer;font-family:inherit;color:#fff;font-size:17.5px;font-weight:900;padding:16px;border-radius:14px;background:linear-gradient(135deg,#10b981,var(--brand2));box-shadow:0 14px 30px rgba(5,150,105,.4);transition:transform .2s}
+.order button:hover{transform:translateY(-2px)}
+.order .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}
+
+/* trust + testimonials */
+.trust{display:grid;gap:16px}
+@media(min-width:820px){.trust{grid-template-columns:repeat(3,1fr)}}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;text-align:center;box-shadow:var(--shadow);transition:transform .25s}
+.trust div:hover{transform:translateY(-5px)}
+.trust .icon{font-size:36px}
+.trust h3{font-size:17px;margin:12px 0 6px}
+.trust p{font-size:14px;color:var(--muted)}
+.honesty{background:#fff1f2;border:1.5px solid #fda4af;border-radius:16px;padding:18px 22px;font-size:15px;text-align:center;margin-top:22px;color:#881337}
+.testis{display:grid;gap:16px}
+@media(min-width:820px){.testis{grid-template-columns:repeat(3,1fr)}}
+.testi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;box-shadow:var(--shadow);transition:transform .25s}
+.testi:hover{transform:translateY(-5px)}
+.testi .stars{color:var(--gold);font-size:18px;letter-spacing:3px}
+.testi p{font-size:15px;margin:12px 0 18px;color:#334155}
+.testi .who{display:flex;align-items:center;gap:12px}
+.testi .ava{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;background:linear-gradient(140deg,#10b981,var(--brand2))}
+.testi .who b{display:block;font-size:15px;line-height:1.25}
+.testi .who span{font-size:12.5px;color:var(--muted)}
+.sample-note{text-align:center;font-size:12px;color:#94a3b8;margin-top:14px}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(2,44,34,.05);overflow:hidden}
+summary{font-weight:800;cursor:pointer;font-size:16px;padding:18px 22px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:#ecfdf5;color:var(--brand2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;font-size:15px;color:#334155}
+.ad{background:#fff;border:1.5px dashed #cbd5e1;color:#94a3b8;text-align:center;padding:28px 10px;border-radius:16px;font-size:13px;margin:44px 0 0}
+
+/* footer */
+footer{margin-top:70px;color:#cbd5e1;background:radial-gradient(700px 320px at 90% -20%,rgba(16,185,129,.35),transparent 60%),linear-gradient(160deg,#0b1220,#022c22)}
+footer .cols{display:grid;gap:34px;padding:56px 20px 40px}
+@media(min-width:820px){footer .cols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer .brand .name{color:#fff}
+footer p.about{font-size:14px;margin-top:16px;max-width:340px;color:#94a3b8}
+footer h4{color:#fff;font-size:15px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:14.5px}
+footer ul a{text-decoration:none;color:#cbd5e1}
+footer ul a:hover{color:var(--gold2)}
+footer .legal{border-top:1px solid rgba(255,255,255,.12);padding:20px;text-align:center;font-size:13px;color:#94a3b8}
+footer .legal a{color:#cbd5e1}
+.policy{max-width:820px;margin:0 auto;padding:0 20px 8px}
+.policy details{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);box-shadow:none}
+.policy summary{color:#e2e8f0;font-size:14.5px;padding:14px 18px}
+.policy summary:after{background:rgba(255,255,255,.1);color:#fff}
+.policy details p{color:#94a3b8;font-size:13.5px;padding:0 18px 16px}
+
+/* sticky mobile CTA */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(2,44,34,.14)}
+.sticky-cta a{display:flex;justify-content:center;align-items:center;gap:8px;max-width:760px;margin:0 auto;color:#fff;text-align:center;font-weight:900;font-size:16.5px;text-decoration:none;padding:15px;border-radius:14px;background:linear-gradient(135deg,#10b981,var(--brand2));box-shadow:0 10px 24px rgba(5,150,105,.4)}
+@media(min-width:900px){.sticky-cta{display:none}}
+body{padding-bottom:78px}
+@media(min-width:900px){body{padding-bottom:0}}
+html,body{overflow-x:hidden}
+.hero .wrap>*,.order-grid>*,.pricing>*,.timeline>*{min-width:0}
+img,svg{max-width:100%}
+@media(max-width:600px){
+.hero h1{font-size:31px}
+.brand .name{font-size:18px}.brand svg{width:34px;height:34px}.brand .tag{display:none}
+.brand{gap:8px}
+.head-btn{padding:8px 12px;font-size:12.5px}
+.hero .wrap{padding:40px 20px 52px}
+.btn-gold,.btn-ghost{padding:14px 24px;font-size:16px}
+.stat .n{font-size:24px}
+}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="logo">📝 Form <span>Seva</span></div>
+    <a class="brand" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M20 11h16l8 8v34H20z" fill="#fff"/><path d="M36 11v8h8z" fill="#fde68a"/><path d="M25 26h14M25 31h9" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/><path d="M26 41l5 5 9-10" stroke="#059669" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="name">Form <em>Seva</em></span><br><span class="tag">Sarkari Form Service</span></span>
+    </a>
+    <nav>
+      <a href="#process">Kaise Kaam Karta Hai</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Daam</a>
+      <a href="#faq">Sawaal-Jawaab</a>
+    </nav>
     <a class="head-btn" href="#order">Form Bharwao ₹50</a>
   </div>
 </header>
 
 <div class="hero">
-  <h1>सरकारी फॉर्म सिर्फ़ <span class="price">₹50</span> में भरवाएँ</h1>
-  <p>Xerox wala ek form ke <span class="strike">₹100</span> leta hai. Ham wahi kaam sirf <b>₹50</b> me karte hain — ghar baithe, email par. Line me khada hona nahi, dukaan jana nahi.</p>
-  <a class="cta" href="#order">Abhi Form Bharwao<small>Email par order karo, bas</small></a>
-  <div class="badges">
-    <span>✅ Paisa kaam ke baad</span>
-    <span>✅ Galti ho to free sudhaar</span>
-    <span>✅ Photo resize FREE</span>
-    <span>✅ Details bilkul private</span>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i> Subah 8 – Raat 10, har din service chalu</span>
+      <h1>सरकारी फॉर्म सिर्फ़ <span class="price">₹50</span> में भरवाएँ</h1>
+      <p class="lead">Xerox wala ek form ke <span class="strike">₹100</span> leta hai. Ham wahi kaam sirf <b>₹50</b> me karte hain — ghar baithe, email par. Line me khada hona nahi, dukaan jana nahi.</p>
+      <div class="hero-cta">
+        <a class="btn-gold" href="#order">✉️ Abhi Form Bharwao</a>
+        <a class="btn-ghost" href="#services">Services Dekho</a>
+      </div>
+      <div class="hero-badges">
+        <span>✅ Paisa kaam ke baad</span>
+        <span>✅ Galti ho to free sudhaar</span>
+        <span>✅ Photo resize FREE</span>
+        <span>✅ Details bilkul private</span>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc-top"><b>📄 SSC GD Form</b><span class="hc-status">✓ Bhar Gaya</span></div>
+      <div class="hc-row"><span>Form bharna</span><b>₹50</b></div>
+      <div class="hc-row"><span>Photo resize</span><b>FREE</b></div>
+      <div class="hc-row"><span>Signature resize</span><b>FREE</b></div>
+      <div class="hc-row"><span>Screenshot + PDF</span><b>FREE</b></div>
+      <div class="hc-total"><span class="old">Dukaan par ₹100</span><span class="new">₹50</span></div>
+      <p class="hc-note">Sarkari fees isse alag hai · Paisa screenshot ke baad</p>
+    </div>
   </div>
 </div>
 
 <div class="wrap">
-
-<section>
-  <h2>कैसे काम करता है?</h2>
-  <p class="sub">Sirf 3 aasan step — 10 minute me form bhar jayega</p>
-  <div class="steps">
-    <div class="step">
-      <div class="num">1</div>
-      <h3>Email par order karo</h3>
-      <p>Naam, padhai, photo aur documents ki photo email par bhej do. Samajh na aaye to ham ek-ek karke poochh lenge.</p>
-    </div>
-    <div class="step">
-      <div class="num">2</div>
-      <h3>Ham form bharte hain</h3>
-      <p>Ham sarkari website par aapka form dhyaan se bharte hain. Photo aur signature ka size bhi free me sahi kar dete hain.</p>
-    </div>
-    <div class="step">
-      <div class="num">3</div>
-      <h3>Screenshot + print milega</h3>
-      <p>Form bharne ke baad confirmation ka screenshot aur bhara hua form (PDF) email par mil jayega. Paisa uske baad hi dena hai.</p>
+  <div class="stats reveal">
+    <div class="box">
+      <div class="stat"><div class="n">₹50</div><div class="l">Har form, fixed daam</div></div>
+      <div class="stat"><div class="n">12+</div><div class="l">Form ki services</div></div>
+      <div class="stat"><div class="n">30 min–2 hr</div><div class="l">Aam taur par form taiyaar</div></div>
+      <div class="stat"><div class="n">8 AM–10 PM</div><div class="l">Har din service</div></div>
     </div>
   </div>
-  <div class="note">⚠️ <b>Sarkari fees alag hai.</b> Form ki sarkari fees (jaise ₹100 / ₹500) hamari ₹50 service charge se alag hai. Fees aap khud online bhar sakte hain, ya UPI se hame bhej dein — ham bhar denge aur receipt bhej denge.</div>
-</section>
 
-<section>
-  <h2>कौन-कौन से फॉर्म भरते हैं?</h2>
-  <p class="sub">Har form sirf ₹50 — card par tap karo, seedha order ho jayega</p>
-  <div class="forms" id="formGrid">
-    <div class="form-card" data-form="SSC (CGL / GD / MTS)"><div class="icon">🏛️</div><h3>SSC</h3><p>CGL, GD, MTS, CHSL</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Railway (RRB)"><div class="icon">🚆</div><h3>Railway</h3><p>RRB NTPC, Group D, ALP</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Police Bharti"><div class="icon">👮</div><h3>Police Bharti</h3><p>Constable, SI, Home Guard</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Army Agniveer"><div class="icon">🪖</div><h3>Army Agniveer</h3><p>Agniveer, SSC GD Army</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Bank (IBPS / SBI)"><div class="icon">🏦</div><h3>Bank</h3><p>IBPS, SBI Clerk / PO</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="UPSC / State PSC"><div class="icon">📚</div><h3>UPSC / PSC</h3><p>UPSC, UPPSC, BPSC aadi</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Scholarship Form"><div class="icon">🎓</div><h3>Scholarship</h3><p>NSP, rajya scholarship</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="PAN Card"><div class="icon">💳</div><h3>PAN Card</h3><p>Naya PAN / sudhaar</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Voter ID Card"><div class="icon">🗳️</div><h3>Voter ID</h3><p>Naya voter card / sudhaar</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Ration Card"><div class="icon">🌾</div><h3>Ration Card</h3><p>Naya ration card / naam jodna</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Janm Praman Patra (Birth Certificate)"><div class="icon">👶</div><h3>जन्म प्रमाण पत्र</h3><p>Birth certificate</p><div class="rs">₹50</div></div>
-    <div class="form-card" data-form="Doosra koi form"><div class="icon">📄</div><h3>कोई और फॉर्म</h3><p>Admission, exam, licence…</p><div class="rs">₹50</div></div>
-  </div>
-  <div class="free-strip">🎁 <b>Photo resize + Signature resize bilkul FREE</b> — har form ke saath. Alag se bhi chahiye to sirf ₹20.</div>
-</section>
+  <section id="process">
+    <p class="kicker reveal">Process</p>
+    <h2 class="reveal">कैसे काम करता है?</h2>
+    <p class="sub reveal">Sirf 3 aasan step — ghar baithe form bhar jayega</p>
+    <div class="timeline">
+      <div class="step reveal"><div class="num">1</div><h3>Email par order karo</h3><p>Naam, padhai, photo aur documents ki photo email par bhej do. Samajh na aaye to ham ek-ek karke poochh lenge.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Ham form bharte hain</h3><p>Ham sarkari website par aapka form dhyaan se bharte hain. Photo aur signature ka size bhi free me sahi kar dete hain.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Screenshot + print milega</h3><p>Form bharne ke baad confirmation ka screenshot aur bhara hua form (PDF) email par mil jayega. Paisa uske baad hi dena hai.</p></div>
+    </div>
+    <div class="note reveal">⚠️ <b>Sarkari fees alag hai.</b> Form ki sarkari fees (jaise ₹100 / ₹500) hamari ₹50 service charge se alag hai. Fees aap khud online bhar sakte hain, ya UPI se hame bhej dein — ham bhar denge aur receipt bhej denge.</div>
+  </section>
 
-<section id="order">
-  <h2>अभी ऑर्डर करो</h2>
-  <p class="sub">Ye bharo, email khul jayega — message ready milega, bas bhejna hai</p>
-  <div class="order">
-    <label for="naam">Aapka naam</label>
-    <input id="naam" type="text" placeholder="Jaise: Rahul Kumar" autocomplete="name">
-    <label for="mobile">Mobile number</label>
-    <input id="mobile" type="tel" placeholder="10 ank ka number" maxlength="10" inputmode="numeric" autocomplete="tel">
-    <label for="formName">Kaun sa form bharwana hai?</label>
-    <select id="formName">
-      <option value="">— Form chuno —</option>
-      <option>SSC (CGL / GD / MTS)</option>
-      <option>Railway (RRB)</option>
-      <option>Police Bharti</option>
-      <option>Army Agniveer</option>
-      <option>Bank (IBPS / SBI)</option>
-      <option>UPSC / State PSC</option>
-      <option>Scholarship Form</option>
-      <option>PAN Card</option>
-      <option>Voter ID Card</option>
-      <option>Ration Card</option>
-      <option>Janm Praman Patra (Birth Certificate)</option>
-      <option>Doosra koi form</option>
-    </select>
-    <button type="button" id="waBtn">✉️ Email Par Order Karo — ₹50</button>
-    <p class="hint">Hamara email: <b><a href="mailto:muskoanimetor@gmail.com">muskoanimetor@gmail.com</a></b></p>
-    <p class="hint">Paisa abhi nahi dena hai. Pehle form bharega, screenshot milega, phir UPI se ₹50 bhejna hai.</p>
-  </div>
-</section>
+  <section id="services">
+    <p class="kicker reveal">Services</p>
+    <h2 class="reveal">कौन-कौन से फॉर्म भरते हैं?</h2>
+    <p class="sub reveal">Har form sirf ₹50 — card par tap karo, seedha order ho jayega</p>
+    <div class="forms" id="formGrid">
+      <div class="form-card reveal" data-form="SSC (CGL / GD / MTS)"><div class="icon">🏛️</div><h3>SSC</h3><p>CGL, GD, MTS, CHSL</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Railway (RRB)"><div class="icon">🚆</div><h3>Railway</h3><p>RRB NTPC, Group D, ALP</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Police Bharti"><div class="icon">👮</div><h3>Police Bharti</h3><p>Constable, SI, Home Guard</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Army Agniveer"><div class="icon">🪖</div><h3>Army Agniveer</h3><p>Agniveer, SSC GD Army</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Bank (IBPS / SBI)"><div class="icon">🏦</div><h3>Bank</h3><p>IBPS, SBI Clerk / PO</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="UPSC / State PSC"><div class="icon">📚</div><h3>UPSC / PSC</h3><p>UPSC, UPPSC, BPSC aadi</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Scholarship Form"><div class="icon">🎓</div><h3>Scholarship</h3><p>NSP, rajya scholarship</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="PAN Card"><div class="icon">💳</div><h3>PAN Card</h3><p>Naya PAN / sudhaar</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Voter ID Card"><div class="icon">🗳️</div><h3>Voter ID</h3><p>Naya voter card / sudhaar</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Ration Card"><div class="icon">🌾</div><h3>Ration Card</h3><p>Naya ration card / naam jodna</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Janm Praman Patra (Birth Certificate)"><div class="icon">👶</div><h3>जन्म प्रमाण पत्र</h3><p>Birth certificate</p><span class="rs">₹50</span></div>
+      <div class="form-card reveal" data-form="Doosra koi form"><div class="icon">📄</div><h3>कोई और फॉर्म</h3><p>Admission, exam, licence…</p><span class="rs">₹50</span></div>
+    </div>
+    <div class="free-strip reveal">🎁 <b>Photo resize + Signature resize bilkul FREE</b> — har form ke saath. Alag se bhi chahiye to sirf ₹20.</div>
+  </section>
 
-<section>
-  <h2>भरोसा क्यों करें?</h2>
-  <p class="sub">Hamari teen pakki baatein</p>
-  <div class="trust">
-    <div><div class="icon">🛠️</div><h3>Galti ho to free sudhaar</h3><p>Hamari galti se form me kuch galat bhara gaya to sudhaar bilkul free — dobara paisa nahi lagega.</p></div>
-    <div><div class="icon">🔒</div><h3>Details bilkul private</h3><p>Aapke documents aur details kisi ko nahi diye jate. Kaam ke baad photo delete kar di jati hai.</p></div>
-    <div><div class="icon">💸</div><h3>Paisa kaam ke baad</h3><p>Pehle form, phir screenshot, uske baad hi ₹50. Kaam na ho to paisa nahi.</p></div>
-  </div>
-  <div class="honesty">🙏 <b>Sach baat:</b> Ham sirf form bharne me madad karte hain. <b>Naukri ki koi guarantee nahi hai</b> — naukri aapki mehnat aur exam se milegi. Jo guarantee de, usse savdhaan raho.</div>
-</section>
+  <section id="pricing">
+    <p class="kicker reveal">Pricing</p>
+    <h2 class="reveal">साफ़-सुथरा दाम, कोई छुपा खर्च नहीं</h2>
+    <p class="sub reveal">Jo daam likha hai, wahi lagega. Sarkari fees hamesha alag rahegi.</p>
+    <div class="pricing">
+      <div class="plan reveal">
+        <h3>Photo / Sign Resize</h3>
+        <div class="amount">₹20 <small>/ photo</small></div>
+        <ul>
+          <li>Sarkari website ke size me photo</li>
+          <li>Signature resize bhi shamil</li>
+          <li>Email par turant bhej denge</li>
+          <li>Form ke saath bilkul FREE</li>
+        </ul>
+        <a href="#order">Order Karo</a>
+      </div>
+      <div class="plan pop reveal">
+        <span class="pop-tag">★ Sabse Zyada Chalta Hai</span>
+        <h3>Sarkari Form Bharna</h3>
+        <div class="amount">₹50 <small>/ form</small></div>
+        <ul>
+          <li>Koi bhi sarkari form dhyaan se bharna</li>
+          <li>Photo + signature resize FREE</li>
+          <li>Confirmation screenshot + PDF</li>
+          <li>Galti ho to free sudhaar</li>
+          <li>Paisa kaam ke baad, UPI se</li>
+        </ul>
+        <a href="#order">Abhi Form Bharwao</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Form + Fees Bharna</h3>
+        <div class="amount">₹50 <small>+ sarkari fees</small></div>
+        <ul>
+          <li>Form bharna ₹50 me</li>
+          <li>Sarkari fees UPI se bhejo, ham bharenge</li>
+          <li>Fees ki receipt email par milegi</li>
+          <li>Screenshot + PDF shamil</li>
+        </ul>
+        <a href="#order">Order Karo</a>
+      </div>
+    </div>
+  </section>
 
-<section>
-  <h2>अक्सर पूछे जाने वाले सवाल</h2>
-  <p class="sub">Mann me koi sawaal ho to pehle ye padh lo</p>
-  <details><summary>Form bharne ke liye kya-kya bhejna padega?</summary><p>Aadhaar card ki photo, ek saaf photo (passport size wali), signature ki photo, aur padhai ki marksheet. Kaun sa form hai, us hisaab se ham email par bata denge ki kya-kya chahiye.</p></details>
-  <details><summary>Sarkari fees kitni lagegi?</summary><p>Ye form par nirbhar hai — kuch form free hote hain, kuch ki fees ₹100 se ₹1000 tak hoti hai. Sarkari fees hamari ₹50 service charge se alag hai. Fees aap khud bhar sakte hain ya UPI se hame bhej dein, ham bhar kar receipt bhej denge.</p></details>
-  <details><summary>Paisa kab aur kaise dena hai?</summary><p>Form bharne ke baad, jab screenshot mil jaye, tab UPI (PhonePe / Google Pay / Paytm) se sirf ₹50 bhejna hai. Pehle paisa nahi manga jata.</p></details>
-  <details><summary>Form bharne me kitna time lagega?</summary><p>Details milne ke baad aam taur par 30 minute se 2 ghante me form bhar jata hai. Last date nazdeek ho to pehle bata dein, ham pehle wahi form bharenge.</p></details>
-  <details><summary>Meri details safe rahengi?</summary><p>Haan. Aapke documents sirf form bharne ke liye use hote hain, kisi teesre aadmi ko nahi diye jate, aur kaam pura hone ke baad delete kar diye jate hain.</p></details>
-  <details><summary>Photo ka size galat hai, kya hoga?</summary><p>Koi baat nahi — photo resize aur signature resize ham bilkul free me kar dete hain. Bas ek saaf photo bhej dijiye, size ham sarkari website ke hisaab se bana denge.</p></details>
-  <details><summary>Kya aap naukri ki guarantee dete hain?</summary><p>Nahi, aur jo deta hai wo jhooth bol raha hai. Ham sirf form sahi-sahi bharne ki zimmedari lete hain. Exam aur selection aapki mehnat par hai.</p></details>
-</section>
+  <section id="order">
+    <p class="kicker reveal">Order</p>
+    <h2 class="reveal">अभी ऑर्डर करो</h2>
+    <p class="sub reveal">Ye bharo, email khul jayega — message ready milega, bas bhejna hai</p>
+    <div class="order-grid">
+      <div class="order-side reveal">
+        <h3>Line me khade hone ki zaroorat nahi — ghar baithe form bharwao.</h3>
+        <ul>
+          <li><span>✓</span> Paisa pehle nahi — screenshot ke baad UPI se ₹50</li>
+          <li><span>✓</span> Documents sirf form ke liye, kaam ke baad delete</li>
+          <li><span>✓</span> Galti nikle to sudhaar bilkul free</li>
+          <li><span>✓</span> Subah 8 se raat 10, har din jawab milega</li>
+        </ul>
+        <div class="mail">📧 Hamara email:<br><a href="mailto:muskoanimetor@gmail.com">muskoanimetor@gmail.com</a></div>
+      </div>
+      <div class="order reveal">
+        <label for="naam">Aapka naam</label>
+        <input id="naam" type="text" placeholder="Jaise: Rahul Kumar" autocomplete="name">
+        <label for="mobile">Mobile number</label>
+        <input id="mobile" type="tel" placeholder="10 ank ka number" maxlength="10" inputmode="numeric" autocomplete="tel">
+        <label for="formName">Kaun sa form bharwana hai?</label>
+        <select id="formName">
+          <option value="">— Form chuno —</option>
+          <option>SSC (CGL / GD / MTS)</option>
+          <option>Railway (RRB)</option>
+          <option>Police Bharti</option>
+          <option>Army Agniveer</option>
+          <option>Bank (IBPS / SBI)</option>
+          <option>UPSC / State PSC</option>
+          <option>Scholarship Form</option>
+          <option>PAN Card</option>
+          <option>Voter ID Card</option>
+          <option>Ration Card</option>
+          <option>Janm Praman Patra (Birth Certificate)</option>
+          <option>Doosra koi form</option>
+        </select>
+        <button type="button" id="waBtn">✉️ Email Par Order Karo — ₹50</button>
+        <p class="hint">Paisa abhi nahi dena hai. Pehle form bharega, screenshot milega, phir UPI se ₹50 bhejna hai.</p>
+      </div>
+    </div>
+  </section>
 
-<div class="ad">Vigyapan (Ad) ke liye jagah</div>
+  <section>
+    <p class="kicker reveal">Bharosa</p>
+    <h2 class="reveal">भरोसा क्यों करें?</h2>
+    <p class="sub reveal">Hamari teen pakki baatein</p>
+    <div class="trust">
+      <div class="reveal"><div class="icon">🛠️</div><h3>Galti ho to free sudhaar</h3><p>Hamari galti se form me kuch galat bhara gaya to sudhaar bilkul free — dobara paisa nahi lagega.</p></div>
+      <div class="reveal"><div class="icon">🔒</div><h3>Details bilkul private</h3><p>Aapke documents aur details kisi ko nahi diye jate. Kaam ke baad photo delete kar di jati hai.</p></div>
+      <div class="reveal"><div class="icon">💸</div><h3>Paisa kaam ke baad</h3><p>Pehle form, phir screenshot, uske baad hi ₹50. Kaam na ho to paisa nahi.</p></div>
+    </div>
+    <div class="honesty reveal">🙏 <b>Sach baat:</b> Ham sirf form bharne me madad karte hain. <b>Naukri ki koi guarantee nahi hai</b> — naukri aapki mehnat aur exam se milegi. Jo guarantee de, usse savdhaan raho.</div>
+  </section>
 
+  <section>
+    <p class="kicker reveal">Reviews</p>
+    <h2 class="reveal">लोग क्या कहते हैं</h2>
+    <p class="sub reveal">Form bharwane walon ke anubhav</p>
+    <div class="testis">
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"SSC GD ka form ghar baithe bhar gaya. Photo ka size bhi unhone hi sahi kiya, screenshot bhi mil gaya. Dukaan par ₹100 lagte, yahan ₹50 lage."</p><div class="who"><div class="ava">R</div><div><b>Rahul K.</b><span>SSC GD form</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Railway ka form last date se ek din pehle bharwaya. Raat ko email kiya, subah screenshot aa gaya. Paisa kaam ke baad diya, isiliye bharosa hua."</p><div class="who"><div class="ava">S</div><div><b>Sunita D.</b><span>Railway form</span></div></div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Scholarship form me galti ho gayi thi, bina paisa liye sudhaar kar diya. Documents bhi kaam ke baad delete kar diye, ye baat achhi lagi."</p><div class="who"><div class="ava">A</div><div><b>Aman P.</b><span>Scholarship form</span></div></div></div>
+    </div>
+    <p class="sample-note">* Upar ke reviews sample hain — asli graahak reviews jald yahan dikhenge.</p>
+  </section>
+
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">अक्सर पूछे जाने वाले सवाल</h2>
+    <p class="sub reveal">Mann me koi sawaal ho to pehle ye padh lo</p>
+    <div class="faq">
+      <details class="reveal"><summary>Form bharne ke liye kya-kya bhejna padega?</summary><p>Aadhaar card ki photo, ek saaf photo (passport size wali), signature ki photo, aur padhai ki marksheet. Kaun sa form hai, us hisaab se ham email par bata denge ki kya-kya chahiye.</p></details>
+      <details class="reveal"><summary>Sarkari fees kitni lagegi?</summary><p>Ye form par nirbhar hai — kuch form free hote hain, kuch ki fees ₹100 se ₹1000 tak hoti hai. Sarkari fees hamari ₹50 service charge se alag hai. Fees aap khud bhar sakte hain ya UPI se hame bhej dein, ham bhar kar receipt bhej denge.</p></details>
+      <details class="reveal"><summary>Paisa kab aur kaise dena hai?</summary><p>Form bharne ke baad, jab screenshot mil jaye, tab UPI (PhonePe / Google Pay / Paytm) se sirf ₹50 bhejna hai. Pehle paisa nahi manga jata.</p></details>
+      <details class="reveal"><summary>Form bharne me kitna time lagega?</summary><p>Details milne ke baad aam taur par 30 minute se 2 ghante me form bhar jata hai. Last date nazdeek ho to pehle bata dein, ham pehle wahi form bharenge.</p></details>
+      <details class="reveal"><summary>Meri details safe rahengi?</summary><p>Haan. Aapke documents sirf form bharne ke liye use hote hain, kisi teesre aadmi ko nahi diye jate, aur kaam pura hone ke baad delete kar diye jate hain.</p></details>
+      <details class="reveal"><summary>Photo ka size galat hai, kya hoga?</summary><p>Koi baat nahi — photo resize aur signature resize ham bilkul free me kar dete hain. Bas ek saaf photo bhej dijiye, size ham sarkari website ke hisaab se bana denge.</p></details>
+      <details class="reveal"><summary>Kya aap naukri ki guarantee dete hain?</summary><p>Nahi, aur jo deta hai wo jhooth bol raha hai. Ham sirf form sahi-sahi bharne ki zimmedari lete hain. Exam aur selection aapki mehnat par hai.</p></details>
+    </div>
+    <div class="ad reveal">Vigyapan (Ad) ke liye jagah</div>
+  </section>
 </div>
 
 <footer>
-  <b>📝 Form Seva</b> — Sarkari form sirf ₹50 me<br>
-  Subah 8 baje se raat 10 baje tak, har din<br>Email: <a href="mailto:muskoanimetor@gmail.com" style="color:#ffd166">muskoanimetor@gmail.com</a><br>
-  Ham form bharne me madad karte hain, naukri ki guarantee nahi dete.
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="#">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg2)"/><path d="M20 11h16l8 8v34H20z" fill="#fff"/><path d="M36 11v8h8z" fill="#fde68a"/><path d="M25 26h14M25 31h9" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/><path d="M26 41l5 5 9-10" stroke="#059669" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="name">Form <em>Seva</em></span><br><span class="tag">Sarkari Form Service</span></span>
+      </a>
+      <p class="about">Form Seva Bharat ke students aur naukri dhundhne walon ke liye online form bharne ki seva hai — dukaan se aadhe daam me, ghar baithe, poore bharose ke saath.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">SSC / Railway Form</a></li>
+        <li><a href="#services">Police / Army Bharti</a></li>
+        <li><a href="#services">Bank / UPSC Form</a></li>
+        <li><a href="#services">Scholarship Form</a></li>
+        <li><a href="#services">PAN / Voter / Ration Card</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#process">Kaise Kaam Karta Hai</a></li>
+        <li><a href="#pricing">Daam (Pricing)</a></li>
+        <li><a href="#faq">Sawaal-Jawaab</a></li>
+        <li><a href="#order">Order Karo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>📧 <a href="mailto:muskoanimetor@gmail.com">muskoanimetor@gmail.com</a></li>
+        <li>🕗 Subah 8 – Raat 10</li>
+        <li>📅 Har din, hafte ke 7 din</li>
+        <li>💳 UPI: PhonePe / GPay / Paytm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="policy">
+    <details><summary>Privacy Policy (Gopniyata)</summary><p>Aapke documents aur details sirf aapka form bharne ke liye use hote hain. Ham aapki jaankari kisi teesre vyakti ya company ko nahi bechte aur nahi dete. Kaam pura hone ke baad documents delete kar diye jate hain.</p></details>
+    <details><summary>Terms (Niyam)</summary><p>Form Seva sirf form bharne me madad karti hai. Naukri, selection ya result ki koi guarantee nahi di jati. Sarkari fees service charge (₹50) se alag hai. Hamari galti se hui bhool ka sudhaar free hai. Galat jaankari dene ki zimmedari graahak ki hogi.</p></details>
+  </div>
+  <div class="legal">© 2026 Form Seva · Ham form bharne me madad karte hain, naukri ki guarantee nahi dete.</div>
 </footer>
 
-<div class="sticky-wa"><a href="#order">✉️ Email Par Order Karo — ₹50</a></div>
+<div class="sticky-cta"><a href="#order">✉️ Email Par Order Karo — ₹50</a></div>
 
 <script>
 var ORDER_EMAIL = "muskoanimetor@gmail.com";
@@ -227,6 +509,12 @@ document.getElementById('waBtn').addEventListener('click', function(){
           + 'Kripya batayein ki kaun-kaun se documents bhejne hain.';
   window.location.href = 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent('Form Seva Order: ' + form) + '&body=' + encodeURIComponent(msg);
 });
+
+/* scroll reveal */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 </script>
 </body>
 </html>
