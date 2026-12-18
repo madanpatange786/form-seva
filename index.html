@@ -516,5 +516,199 @@ var io = new IntersectionObserver(function(entries){
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 </script>
+<!-- ===== Form Seva AI ===== -->
+<style>
+.fsai-fab{position:fixed;right:16px;bottom:84px;z-index:90;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#059669,#065f46);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:15px;padding:14px 20px;border-radius:999px;box-shadow:0 16px 36px rgba(2,44,34,.4);transition:transform .2s}
+.fsai-fab:hover{transform:translateY(-3px) scale(1.03)}
+.fsai-fab .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.3);animation:fsaiPulse 1.6s infinite}
+@keyframes fsaiPulse{0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,.35)}50%{box-shadow:0 0 0 7px rgba(74,222,128,.1)}}
+@media(min-width:860px){.fsai-fab{bottom:24px;right:24px}}
+.fsai-panel{position:fixed;right:12px;bottom:12px;z-index:95;width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 24px));background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(2,44,34,.45);display:none;flex-direction:column;overflow:hidden;border:1px solid #e2e8f0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans Devanagari',sans-serif}
+.fsai-panel.open{display:flex;animation:fsaiUp .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fsaiUp{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:860px){.fsai-panel{right:24px;bottom:24px}}
+.fsai-head{background:radial-gradient(400px 200px at 90% -20%,rgba(251,191,36,.4),transparent 60%),linear-gradient(140deg,#022c22,#065f46 60%,#047857);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.fsai-ava{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.fsai-head b{font-size:17px;display:block;line-height:1.2}
+.fsai-head small{color:#a7f3d0;font-size:12.5px;font-weight:700}
+.fsai-close{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+.fsai-prog{height:5px;background:#ecfdf5}
+.fsai-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#059669,#f59e0b);transition:width .5s}
+.fsai-body{flex:1;overflow-y:auto;padding:16px;background:#f8fafc;display:flex;flex-direction:column;gap:10px}
+.fsai-msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.55;animation:fsaiUp .3s both;word-break:break-word}
+.fsai-bot{background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:6px;align-self:flex-start;box-shadow:0 4px 14px rgba(2,44,34,.06)}
+.fsai-user{background:linear-gradient(135deg,#059669,#047857);color:#fff;border-bottom-right-radius:6px;align-self:flex-end;font-weight:700}
+.fsai-typing{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:18px;border-bottom-left-radius:6px;padding:13px 17px;display:flex;gap:5px}
+.fsai-typing i{width:7px;height:7px;border-radius:50%;background:#059669;animation:fsaiBlink 1s infinite}
+.fsai-typing i:nth-child(2){animation-delay:.18s}.fsai-typing i:nth-child(3){animation-delay:.36s}
+@keyframes fsaiBlink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.fsai-chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:100%}
+.fsai-chip{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46;font-family:inherit;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .15s}
+.fsai-chip:hover{background:#059669;color:#fff;transform:translateY(-2px)}
+.fsai-summary{background:#fff;border:2px solid #6ee7b7;border-radius:18px;padding:16px;align-self:stretch;box-shadow:0 10px 26px rgba(2,44,34,.1)}
+.fsai-summary h4{color:#065f46;font-size:16px;margin-bottom:10px}
+.fsai-summary .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed #e2e8f0;font-size:14px}
+.fsai-summary .row span{color:#64748b;flex:none}.fsai-summary .row b{text-align:right}
+.fsai-note{font-size:12.5px;color:#64748b;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 13px;align-self:stretch;line-height:1.55}
+.fsai-btn{display:block;text-align:center;text-decoration:none;border:none;cursor:pointer;font-family:inherit;width:100%;padding:15px;border-radius:999px;font-weight:900;font-size:16px;transition:transform .15s}
+.fsai-btn:hover{transform:translateY(-2px)}
+.fsai-btn-gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 12px 26px rgba(245,158,11,.4)}
+.fsai-btn-green{background:linear-gradient(135deg,#059669,#065f46);color:#fff;box-shadow:0 12px 26px rgba(5,150,105,.35)}
+.fsai-btn-ghost{background:#fff;border:1.5px solid #cbd5e1;color:#334155}
+.fsai-photo{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;align-self:stretch;text-align:center}
+.fsai-photo img{max-width:150px;border-radius:12px;border:1px solid #e2e8f0;margin:10px auto;display:none}
+.fsai-inputbar{display:flex;gap:9px;padding:13px;background:#fff;border-top:1px solid #e2e8f0}
+.fsai-inputbar input{flex:1;border:1.5px solid #cbd5e1;border-radius:999px;padding:13px 18px;font-size:15.5px;font-family:inherit;outline:none;min-width:0}
+.fsai-inputbar input:focus{border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.18)}
+.fsai-send{background:linear-gradient(135deg,#059669,#065f46);color:#fff;border:none;width:50px;height:50px;border-radius:50%;font-size:19px;cursor:pointer;flex:none;box-shadow:0 8px 18px rgba(5,150,105,.35)}
+.fsai-foot{font-size:11.5px;color:#94a3b8;text-align:center;padding:0 14px 11px;background:#fff}
+</style>
+
+<button class="fsai-fab" id="fsaiFab" aria-label="Form Seva AI kholo"><span class="dot"></span>🤖 Form Seva AI</button>
+
+<div class="fsai-panel" id="fsaiPanel" role="dialog" aria-label="Form Seva AI chat">
+  <div class="fsai-head">
+    <div class="fsai-ava">🤖</div>
+    <div><b>Form Seva AI</b><small>● Online — form ki details taiyaar kare</small></div>
+    <button class="fsai-close" id="fsaiClose" aria-label="Band karo">✕</button>
+  </div>
+  <div class="fsai-prog"><i id="fsaiProg"></i></div>
+  <div class="fsai-body" id="fsaiBody"></div>
+  <div class="fsai-inputbar">
+    <input id="fsaiInput" type="text" placeholder="Yahan likho..." autocomplete="off">
+    <button class="fsai-send" id="fsaiSend" aria-label="Bhejo">➤</button>
+  </div>
+  <div class="fsai-foot">AI sirf details taiyaar karta hai — asal form hamari team bharti hai, submit se pehle screenshot se confirm hoga.</div>
+</div>
+
+<script>
+(function(){
+var EMAIL="muskoanimetor@gmail.com";
+var body=document.getElementById('fsaiBody'),panel=document.getElementById('fsaiPanel'),
+    input=document.getElementById('fsaiInput'),prog=document.getElementById('fsaiProg');
+var data={},step=-1,started=false;
+
+var STEPS=[
+ {key:'form',q:'Namaste! 🙏 Main Form Seva AI hoon. Main aapke form ki saari details taiyaar kar dunga, phir hamari team asal form bharegi — submit se pehle screenshot dikha kar confirm bhi hoga.<br><br>Pehle batao, <b>kaun sa form</b> bharwana hai?',
+  chips:['SSC','Railway','Police Bharti','Army Agniveer','Bank (IBPS/SBI)','UPSC / PSC','Scholarship','PAN Card','Voter ID','Ration Card','Janm Praman Patra','Koi aur form']},
+ {key:'naam',q:'Badhaai ho! Ab apna <b>poora naam</b> likho — bilkul waisa jaisa marksheet par hai.',
+  valid:function(v){return v.trim().length>=3||'Poora naam likho bhai, kam se kam 3 akshar.';}},
+ {key:'pita',q:'<b>Pita ka naam</b> likho (marksheet wala).',
+  valid:function(v){return v.trim().length>=3||'Pita ka poora naam likho.';}},
+ {key:'dob',q:'<b>Janm tithi</b> likho — is tarah: <b>15/08/2005</b> (din/mahina/saal).',
+  valid:function(v){var m=v.trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    if(!m)return 'Tithi is tarah likho: 15/08/2005';
+    var d=+m[1],mo=+m[2],y=+m[3],dt=new Date(y,mo-1,d);
+    if(dt.getDate()!==d||dt.getMonth()!==mo-1||y<1950||y>2020)return 'Ye tithi sahi nahi lag rahi, dobara check karke likho.';
+    return true;},
+  fmt:function(v){var m=v.trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    return ('0'+m[1]).slice(-2)+'/'+('0'+m[2]).slice(-2)+'/'+m[3];}},
+ {key:'mobile',q:'Apna <b>10 ank ka mobile number</b> likho — isi par form ki khabar milegi.',
+  valid:function(v){return /^[6-9]\d{9}$/.test(v.replace(/\s/g,''))||'Sahi 10 ank ka mobile number likho (6,7,8 ya 9 se shuru).';},
+  fmt:function(v){return v.replace(/\s/g,'');}},
+ {key:'email',q:'Apna <b>email</b> likho — admit card ki khabar isi par aati hai.',
+  valid:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Sahi email likho, jaise: naam@gmail.com';}},
+ {key:'padhai',q:'Aapki <b>padhai</b> kitni hai?',chips:['8th Pass','10th Pass','12th Pass','ITI','Diploma','Graduate (BA/BSc/BCom)','Post Graduate']},
+ {key:'category',q:'Aapki <b>category</b> kaun si hai?',chips:['General','OBC','SC','ST','EWS']},
+ {key:'pata',q:'Aakhri sawaal — apna <b>poora pata</b> likho (gaon/mohalla, jila, rajya, PIN code).',
+  valid:function(v){return v.trim().length>=10||'Poora pata likho — gaon, jila, rajya aur PIN code ke saath.';}}
+];
+
+function scroll(){body.scrollTop=body.scrollHeight;}
+function addMsg(html,cls){var d=document.createElement('div');d.className='fsai-msg '+cls;d.innerHTML=html;body.appendChild(d);scroll();return d;}
+function botSay(html,cb){var t=document.createElement('div');t.className='fsai-typing';t.innerHTML='<i></i><i></i><i></i>';
+  body.appendChild(t);scroll();
+  setTimeout(function(){t.remove();addMsg(html,'fsai-bot');if(cb)cb();},650);}
+function chips(list){var c=document.createElement('div');c.className='fsai-chips';
+  list.forEach(function(x){var b=document.createElement('button');b.className='fsai-chip';b.textContent=x;
+    b.onclick=function(){c.remove();answer(x);};c.appendChild(b);});
+  body.appendChild(c);scroll();}
+
+function ask(){
+  step++;
+  prog.style.width=Math.round(step/STEPS.length*100)+'%';
+  if(step>=STEPS.length){finish();return;}
+  var s=STEPS[step];
+  botSay(s.q,function(){if(s.chips)chips(s.chips);input.focus();});
+}
+function answer(v){
+  v=(v||'').trim();if(!v)return;
+  var s=STEPS[step];if(!s)return;
+  if(s.valid){var r=s.valid(v);if(r!==true){addMsg(esc(v),'fsai-user');botSay('⚠️ '+r);return;}}
+  if(s.fmt)v=s.fmt(v);
+  data[s.key]=v;addMsg(esc(v),'fsai-user');input.value='';
+  setTimeout(ask,350);
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function finish(){
+  prog.style.width='100%';
+  botSay('🎉 Ho gaya! Aapki saari details taiyaar hain. Neeche check kar lo — sab sahi hai to <b>"Email se bhejo"</b> dabao, hamari team form bharna shuru kar degi.',function(){
+    var rows=[['Form',data.form],['Naam',data.naam],['Pita ka naam',data.pita],['Janm tithi',data.dob],
+      ['Mobile',data.mobile],['Email',data.email],['Padhai',data.padhai],['Category',data.category],['Pata',data.pata]];
+    var card=document.createElement('div');card.className='fsai-summary';
+    card.innerHTML='<h4>📋 Aapki Details — '+esc(data.form)+' Form</h4>'+rows.map(function(r){
+      return '<div class="row"><span>'+r[0]+'</span><b>'+esc(r[1]||'-')+'</b></div>';}).join('')
+      +'<div class="row"><span>Service charge</span><b>₹50 (sarkari fees alag)</b></div>';
+    body.appendChild(card);
+    var note=document.createElement('div');note.className='fsai-note';
+    note.innerHTML='ℹ️ AI ne sirf details taiyaar ki hain. <b>Asal form hamari team bharegi</b> aur submit karne se pehle screenshot dikha kar aapse confirm karegi. Naukri ki koi guarantee nahi hai.';
+    body.appendChild(note);
+    var msg='Namaste! Mujhe '+data.form+' ka form bharwana hai (₹50 wali service).\n\n'
+      +rows.map(function(r){return r[0]+': '+r[1];}).join('\n')
+      +'\n\nKripya batayein ki kaun-kaun se documents bhejne hain.';
+    var a=document.createElement('a');a.className='fsai-btn fsai-btn-gold';a.textContent='✉️ Email Se Bhejo — ₹50';
+    a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Form Seva Order: '+data.form+' — '+data.naam)
+      +'&body='+encodeURIComponent(msg);
+    body.appendChild(a);
+    photoTool();
+    var again=document.createElement('button');again.className='fsai-btn fsai-btn-ghost';
+    again.textContent='🔄 Dusra Form Bharwana Hai';
+    again.onclick=function(){data={};step=-1;body.innerHTML='';ask();};
+    body.appendChild(again);scroll();
+  });
+}
+
+function photoTool(){
+  var box=document.createElement('div');box.className='fsai-photo';
+  box.innerHTML='<b>📸 Photo Resize — FREE</b><br><small style="color:#64748b">Form wali photo (3.5×4.5 cm, 20–50 KB) yahin bana lo</small>'
+    +'<img id="fsaiPhotoImg" alt="Resize ki hui photo">'
+    +'<div id="fsaiPhotoInfo" style="font-size:13px;color:#059669;font-weight:800"></div>'
+    +'<label class="fsai-btn fsai-btn-green" style="margin-top:12px">Photo Chuno<input type="file" accept="image/*" id="fsaiPhotoFile" style="display:none"></label>'
+    +'<a class="fsai-btn fsai-btn-gold" id="fsaiPhotoDl" style="display:none;margin-top:10px" download="form-photo.jpg">⬇️ Photo Download Karo</a>';
+  body.appendChild(box);
+  box.querySelector('#fsaiPhotoFile').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var img=new Image();
+    img.onload=function(){
+      var W=413,H=531,c=document.createElement('canvas');c.width=W;c.height=H;
+      var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+      var scale=Math.max(W/img.width,H/img.height);
+      var w=img.width*scale,h=img.height*scale;
+      ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+      var q=0.92,url='';
+      do{url=c.toDataURL('image/jpeg',q);q-=0.06;}
+      while(url.length*0.75>50*1024&&q>0.25);
+      var kb=Math.round(url.length*0.75/1024);
+      var prev=box.querySelector('#fsaiPhotoImg');prev.src=url;prev.style.display='block';
+      box.querySelector('#fsaiPhotoInfo').textContent='✅ Taiyaar! Size: '+kb+' KB (3.5×4.5 cm)';
+      var dl=box.querySelector('#fsaiPhotoDl');dl.href=url;dl.style.display='block';scroll();
+    };
+    img.src=URL.createObjectURL(f);
+  });
+}
+
+document.getElementById('fsaiFab').onclick=function(){
+  panel.classList.add('open');
+  if(!started){started=true;ask();}
+  setTimeout(function(){input.focus();},300);
+};
+document.getElementById('fsaiClose').onclick=function(){panel.classList.remove('open');};
+document.getElementById('fsaiSend').onclick=function(){answer(input.value);};
+input.addEventListener('keydown',function(e){if(e.key==='Enter')answer(input.value);});
+})();
+</script>
+<!-- ===== /Form Seva AI ===== -->
+
 </body>
 </html>
